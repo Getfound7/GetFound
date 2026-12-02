@@ -12,6 +12,18 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
 
+  // ===== Tracking =====
+  // Sends events to Google Analytics only after the visitor accepts cookies (gtag exists only then).
+  // Events: form_submit, phone_click, booking_click, free_score_complete (plus generate_lead on thank-you.html).
+  function track(name, params){ try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){} }
+  window.FOUND_TRACK = track;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) track('phone_click', { page: location.pathname.split('/').pop() || 'index.html' });
+    else if (h.indexOf('calendly.com') > -1) track('booking_click', { where: 'link' });
+  });
+
   // ===== Form service =====
   // The ONE place the form endpoint lives. Every form on the site posts here.
   var FORM_ENDPOINT = 'https://formspree.io/f/mljjovbo';
@@ -66,10 +78,25 @@
       d.append('page', location.pathname.split('/').pop() || 'index.html');
       try { sessionStorage.setItem('found_form', form.getAttribute('data-form') || ''); } catch(e){}
       try { sessionStorage.setItem('found_lead', JSON.stringify({ name: d.get('name') || '', email: d.get('email') || '' })); } catch(e){}
-      window.FOUND.send(d).then(function(){ location.href = 'thank-you.html'; })
+      window.FOUND.send(d).then(function(){ track('form_submit', { form_name: form.getAttribute('data-form') || 'form', source: d.get('source') || '' }); setTimeout(function(){ location.href = 'thank-you.html'; }, 150); })
         .catch(function(){ if (btn) btn.disabled = false; if (err) { err.hidden = false; err.focus && err.focus(); } });
     });
   });
+  // Book a call: the booking calendar opens next to the form (Calendly loads only when asked for).
+  [].forEach.call(document.querySelectorAll('[data-book]'), function(b){
+    b.addEventListener('click', function(){
+      var box = document.getElementById(b.getAttribute('aria-controls')); if (!box) return;
+      var open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        track('booking_click', { where: 'calendar_open' });
+        if (!window.__foundCal) {
+          window.__foundCal = true;
+          var sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; document.body.appendChild(sc);
+        }
+      }
+    });
+  });
+
   // Consultation buttons preset "What do you need?"
   [].forEach.call(document.querySelectorAll('[data-need]'), function(b){
     b.addEventListener('click', function(){ var s = document.getElementById('need'); if (s) s.value = b.getAttribute('data-need'); });
