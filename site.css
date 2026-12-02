@@ -1158,3 +1158,21 @@ body.has-sticky .close{padding-bottom:110px}
 .cmp td.us{color:var(--head);font-weight:700;background:linear-gradient(90deg,rgba(0,255,255,.18),rgba(0,255,255,.06))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.wr-top,.wr-rest{grid-template-columns:1fr}}
+/* Results: World of Wellness on one bold black card */
+.wow-card{background:var(--block);color:var(--on-block);border-radius:var(--r-xl);padding:clamp(28px,4vw,64px)}
+.wow-card h2{color:#fff}
+.wow-card .kicker{color:var(--on-block)}
+.wow-card .lead{color:var(--on-block-2)}
+.wow-card .go{color:#fff}
+.wow-logo{display:inline-block;margin-bottom:clamp(28px,3vw,44px)}
+.wow-logo img{width:min(360px,70vw);height:auto}
+.wow-stats{margin-top:40px}
+.wow-stats div{background:var(--block-2)}
+.wow-stats div:first-child{background:var(--cyan);color:var(--block)}
+.wow-stats dt{color:#fff}
+.wow-stats div:first-child dt,.wow-stats div:first-child dd{color:var(--block)}
+.wow-stats dd{color:var(--on-block-2)}
+.wow-partners{margin:32px 0 0;font-size:17px;line-height:1.7;color:var(--on-block)}
+.wow-partners .kicker{display:flex;margin-bottom:12px}
+.wow-link{margin-top:24px}
+.work-shots{margin-top:40px}
