@@ -59,7 +59,7 @@
     root.style.overflow = 'hidden';
     var count = $('.count', loader), obj = { v: 0 };
     var tl = gsap.timeline({ onComplete: function(){ loader.remove(); root.style.overflow = ''; } });
-    tl.to($$('.lg span, .lf span', loader), { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.1)
+    tl.fromTo($('.lw img', loader), { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 12 }, { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, duration: 1.1, ease: 'expo.out' }, 0.1)
       .to(obj, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: function(){ count.textContent = Math.round(obj.v); } }, 0)
       .to($$('.lw, .count, .tag', loader), { yPercent: -40, opacity: 0, duration: 0.6, ease: 'power3.in' }, 1.65)
       .to(loader, { yPercent: -100, duration: 0.95, ease: 'expo.inOut' }, 1.9)
@@ -99,6 +99,21 @@
   ST.batch(rvs, { start: 'top 90%', once: true, onEnter: function(batch){
     gsap.to(batch, { opacity: 1, y: 0, duration: 0.95, ease: 'expo.out', stagger: 0.08, onComplete: function(){ batch.forEach(function(e){ e.classList.add('in'); e.style.transform = ''; }); } });
   }});
+
+  /* Color changes as you scroll: light sections hand their color to the page, dark sections stay solid */
+  (function(){
+    var secs = $$('main > section'); if (secs.length < 2) return;
+    var cols = secs.map(function(el){
+      var c = getComputedStyle(el).backgroundColor;
+      return (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') ? '#FFFFFF' : c;
+    });
+    document.body.classList.add('bgshift');
+    document.body.style.backgroundColor = cols[0];
+    secs.forEach(function(el, i){
+      if (el.classList.contains('ink')) return;
+      ST.create({ trigger: el, start: 'top 55%', end: 'bottom 55%', onToggle: function(self){ if (self.isActive) document.body.style.backgroundColor = cols[i]; } });
+    });
+  })();
 
   /* Count the numbers up */
   $$('[data-count]').forEach(function(el){

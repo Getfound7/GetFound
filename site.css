@@ -600,3 +600,41 @@ html:not(.hs-on) .hs-card .when{font-size:clamp(30px,2.8vw,48px)}
 .top:has(.menu[open]) .logo img{filter:invert(1) hue-rotate(180deg)}
 .js [data-split].split-done .w>i{transform:none!important}
 .js .rv.in{opacity:1!important;transform:none!important}
+
+/* ===== Type v2: all-caps condensed headlines, lighter small headings (after studying Super 8, Duo, Quang, Jane's Haus) ===== */
+@font-face{font-family:"Archivo Var";src:url("fonts/ArchivoVar.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --caps:"Archivo Var","Archivo Black",Impact,sans-serif;
+  --fs-hero:clamp(60px,10.6vw,196px);
+  --fs-h2:clamp(50px,7.6vw,140px);
+}
+h1,h2,.rows h3,.h2m{font-family:var(--caps);font-weight:900;font-stretch:66%;font-variation-settings:"wdth" 66;text-transform:uppercase;letter-spacing:-.005em}
+h1{line-height:.9}
+h2{line-height:.92}
+.h2m{font-size:clamp(46px,5.8vw,104px);line-height:.94}
+.phero h1{font-size:clamp(56px,8.8vw,164px)}
+.rows h3{font-size:clamp(46px,6.4vw,116px);line-height:.92;letter-spacing:0}
+/* smaller headings: lighter, cleaner, normal case */
+h3{font-family:"Archivo Var",var(--text);font-weight:650;font-stretch:100%;font-variation-settings:"wdth" 100;letter-spacing:-.02em;line-height:1.15;text-transform:none}
+.faq summary{font-family:"Archivo Var",var(--text);font-weight:600;letter-spacing:-.015em;font-size:clamp(20px,1.7vw,26px)}
+.flow b,.diagram b{font-family:"Archivo Var",var(--text);font-weight:700;letter-spacing:-.02em}
+/* big numbers and the marquee use the same tall caps */
+.stats dt,.gtee .gn,.hs-card .when,.marquee .track,.res .big{font-family:var(--caps);font-weight:900;font-variation-settings:"wdth" 66;letter-spacing:0}
+.marquee .track{text-transform:uppercase;line-height:1}
+.stats dt{font-size:clamp(64px,8vw,148px)}
+.hs-card .when{font-size:clamp(48px,5.4vw,96px);line-height:.95}
+html:not(.hs-on) .hs-card .when{font-size:clamp(40px,3.6vw,64px)}
+/* headings inside the score tool and results read as sentences */
+.qt,.rbiz,.recs h2{font-family:"Archivo Var",var(--text);font-weight:700;text-transform:none;font-variation-settings:"wdth" 100;letter-spacing:-.02em;line-height:1.1}
+.legal-doc h2{font-family:"Archivo Var",var(--text);font-weight:700;text-transform:none;font-variation-settings:"wdth" 100;line-height:1.15;letter-spacing:-.02em}
+.foot-cols h2{font-family:var(--text);font-variation-settings:normal;text-transform:none;line-height:1}
+/* caps have no descenders: the reveal mask can be tight again */
+.js h1[data-split] .w,.js h2[data-split] .w{padding:.06em 0 .08em;margin:-.06em 0 -.08em}
+
+/* ===== Color changes as you scroll (Jane's Haus): sections hand their color to the page ===== */
+body{transition:background-color .7s var(--ease)}
+.bgshift main>section,.bgshift main>.marquee{background:transparent!important}
+.bgshift main>section,.bgshift main>.marquee,.bgshift .foot{transition:color .7s var(--ease)}
+.bgshift main>section.ink{background:var(--ink)!important}
+.loader .lw img{width:clamp(240px,42vw,620px);height:auto;clip-path:inset(100% 0 0 0)}
+.hero h1{font-size:clamp(56px,9vw,168px)}
