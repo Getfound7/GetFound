@@ -28,6 +28,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg,video{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.03em;text-wrap:balance;text-rendering:geometricPrecision}
@@ -691,3 +692,15 @@ body{transition:background-color .7s var(--ease)}
 .revwall.photo-bg .dragnote{color:#fff;z-index:2}
 .revwall .rcard{z-index:1}
 .wide-photo img{object-position:75% 30%;aspect-ratio:21/9}
+/* photo sizing pass: sharp sources, smaller on phones */
+.maps-photo{margin:28px 0 0;overflow:hidden;max-width:560px}
+.maps-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.phero .side-photo img{aspect-ratio:5/4}
+@media (max-width:700px){
+  .serve figure{width:44vw}
+  .serve figcaption{left:8px;bottom:8px;font-size:12.5px;padding:6px 10px}
+  .maps-photo{max-width:none;margin-top:20px}
+  .maps-photo img{aspect-ratio:16/10}
+  .phero .side-photo img{aspect-ratio:16/10;max-height:none}
+  .side-photo img{aspect-ratio:16/10}
+}

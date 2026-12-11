@@ -139,8 +139,8 @@
   });
 
   /* Photos: a slow zoom as they pass through the screen */
-  $$('.wide-photo img, .side-photo img, .revwall .revbg').forEach(function(img){
-    gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  $$('.maps-photo img, .side-photo img, .revwall .revbg').forEach(function(img){
+    gsap.fromTo(img, { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   /* Who we serve: the strip drifts sideways with the scroll */
   $$('.serve-track').forEach(function(t){
