@@ -710,3 +710,4 @@ body{transition:background-color .7s var(--ease)}
 .serve-track{transform:none!important;padding:0 var(--m)}
 .serve figure{scroll-snap-align:start}
 .serve-track::after{content:"";flex:0 0 1px}
+.serve img{-webkit-user-drag:none;user-select:none}

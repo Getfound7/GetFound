@@ -265,7 +265,8 @@
   function initServe(){
     $$('.serve').forEach(function(el){
       var down = false, sx = 0, sl = 0;
-      el.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = el.scrollLeft; el.style.cursor = 'grabbing'; });
+      el.addEventListener('dragstart', function(e){ e.preventDefault(); });
+      el.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = el.scrollLeft; el.style.cursor = 'grabbing'; e.preventDefault(); });
       window.addEventListener('pointerup', function(){ down = false; el.style.cursor = ''; });
       el.addEventListener('pointermove', function(e){ if (down) el.scrollLeft = sl - (e.clientX - sx); });
     });
