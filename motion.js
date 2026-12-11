@@ -36,37 +36,29 @@
     return;
   }
   var gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
+  /* After a headline has risen in, drop the mask and the transform so letters render crisp and nothing is clipped */
+  function done(words){
+    gsap.set(words, { clearProps: 'transform' });
+    words.forEach(function(i){ var h = i.closest('[data-split]'); if (h) h.classList.add('split-done'); });
+  }
   var ST = window.ScrollTrigger;
 
-  /* ---------- Smooth scroll ---------- */
+  /* Native scrolling (smoothest and most reliable on every device). Anchor links glide with CSS. */
   var lenis = null;
-  if (window.Lenis){
-    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on('scroll', ST.update);
-    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-    window.FOUND_LENIS = lenis;
-    $$('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click', function(e){
-        var id = a.getAttribute('href'); if (id.length < 2) return;
-        var t = document.getElementById(id.slice(1)); if (!t) return;
-        e.preventDefault(); lenis.scrollTo(t, { offset: -20 }); history.replaceState(null, '', id);
-      });
-    });
-  }
+  ST.config({ ignoreMobileResize: true });
 
   /* ---------- Intro: the loader (first visit in a session) or a quick curtain ---------- */
   var loader = $('.loader'), curtain = $('.curtain');
   var heroIn = gsap.timeline({ paused: true });
   var heroWords = $$('.hero [data-split] .w>i, .phero [data-split] .w>i');
   var heroRv = $$('.hero .rv, .phero .rv');
-  heroIn.fromTo(heroWords, { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.05 }, 0);
-  if (heroRv.length) heroIn.to(heroRv, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.25);
+  heroIn.fromTo(heroWords, { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.05, onComplete: function(){ done(heroWords); } }, 0);
+  if (heroRv.length) heroIn.to(heroRv, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, onComplete: function(){ heroRv.forEach(function(e){ e.classList.add('in'); e.style.transform = ''; }); } }, 0.25);
 
   if (loader && !root.classList.contains('no-loader')){
-    if (lenis) lenis.stop();
+    root.style.overflow = 'hidden';
     var count = $('.count', loader), obj = { v: 0 };
-    var tl = gsap.timeline({ onComplete: function(){ loader.remove(); if (lenis) lenis.start(); } });
+    var tl = gsap.timeline({ onComplete: function(){ loader.remove(); root.style.overflow = ''; } });
     tl.to($$('.lg span, .lf span', loader), { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.1)
       .to(obj, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: function(){ count.textContent = Math.round(obj.v); } }, 0)
       .to($$('.lw, .count, .tag', loader), { yPercent: -40, opacity: 0, duration: 0.6, ease: 'power3.in' }, 1.65)
@@ -101,11 +93,11 @@
     if (el.closest('.hero') || el.closest('.phero')) return;
     var words = $$('.w>i', el);
     gsap.fromTo(words, { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1, ease: 'expo.out', stagger: 0.035,
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onComplete: function(){ done(words); } });
   });
   var rvs = $$('.rv').filter(function(el){ return !el.closest('.hero') && !el.closest('.phero'); });
   ST.batch(rvs, { start: 'top 90%', once: true, onEnter: function(batch){
-    gsap.to(batch, { opacity: 1, y: 0, duration: 0.95, ease: 'expo.out', stagger: 0.08 });
+    gsap.to(batch, { opacity: 1, y: 0, duration: 0.95, ease: 'expo.out', stagger: 0.08, onComplete: function(){ batch.forEach(function(e){ e.classList.add('in'); e.style.transform = ''; }); } });
   }});
 
   /* Count the numbers up */
@@ -122,9 +114,11 @@
     var x = 0, half = 0;
     function measure(){ half = track.scrollWidth / 2; }
     measure(); window.addEventListener('resize', measure);
+    var lastY = window.scrollY, boost = 0;
     gsap.ticker.add(function(){
-      var v = lenis ? Math.abs(lenis.velocity || 0) : 0;
-      x -= 1.1 + v * 0.6; if (-x > half) x += half;
+      var y = window.scrollY, dv = Math.abs(y - lastY); lastY = y;
+      boost += (Math.min(dv, 60) * 0.25 - boost) * 0.12;
+      x -= 1.1 + boost; if (-x > half) x += half;
       track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
     });
   });
@@ -142,7 +136,7 @@
       var track = $('.hs-track', sec); if (!track) return;
       var dist = function(){ return Math.max(0, track.scrollWidth - track.parentNode.clientWidth); };
       gsap.to(track, { x: function(){ return -dist(); }, ease: 'none',
-        scrollTrigger: { trigger: sec, start: 'top top', end: function(){ return '+=' + dist(); }, pin: true, scrub: 0.8, invalidateOnRefresh: true } });
+        scrollTrigger: { trigger: sec, start: 'top top', end: function(){ return '+=' + dist(); }, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
     });
     return function(){ root.classList.remove('hs-on'); };
   });
