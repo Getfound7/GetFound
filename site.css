@@ -638,3 +638,31 @@ body{transition:background-color .7s var(--ease)}
 .bgshift main>section.ink{background:var(--ink)!important}
 .loader .lw img{width:clamp(240px,42vw,620px);height:auto;clip-path:inset(100% 0 0 0)}
 .hero h1{font-size:clamp(56px,9vw,168px)}
+/* Hero: headline and copy on the left, the live search demo on the right, filling the first screen */
+.hero{padding:clamp(24px,3vw,48px) 0 clamp(56px,6vw,96px)}
+.hero-grid{margin-top:0;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(32px,4vw,64px)}
+.hero h1{font-size:clamp(56px,7.4vw,138px);max-width:none}
+.hero .lede{margin:clamp(24px,2.4vw,36px) 0 28px}
+.hero .live{height:100%;align-content:center}
+@media (max-width:1300px) and (min-width:1061px){.hero .live{grid-template-columns:minmax(0,1fr)}.hero .live .phone{margin:0 auto}}
+/* Tighter section rhythm: no big empty bands between sections */
+:root{--gap:clamp(64px,6.4vw,108px)}
+.band.tight{padding:clamp(40px,4vw,64px) 0}
+.shead{margin-bottom:clamp(32px,3.6vw,56px)}
+.band + .band:not(.ink):not([style*="cyan"]){padding-top:clamp(48px,5vw,84px)}
+.marquee{padding:clamp(16px,2vw,28px) 0}
+.phero{padding:clamp(40px,5vw,80px) 0 clamp(40px,4vw,64px)}
+/* Section spacing pass 2: about half of before, same on every page */
+:root{--gap:clamp(44px,4.4vw,72px)}
+.band + .band:not(.ink):not([style*="cyan"]){padding-top:var(--gap)}
+.hero{padding-bottom:clamp(32px,3vw,48px)}
+.band.tight{padding:clamp(28px,3vw,44px) 0}
+.phero{padding:clamp(32px,4vw,64px) 0 clamp(28px,3vw,48px)}
+.diagram{margin-top:clamp(28px,3vw,44px)}
+.work{margin-top:clamp(28px,3vw,44px)}
+.hs-foot{margin-top:clamp(28px,3vw,40px)}
+.foot{padding-top:clamp(56px,6vw,96px)}
+.foot-cta{margin-bottom:clamp(40px,5vw,72px)}
+.foot-logo{margin-bottom:clamp(32px,4vw,56px)}
+.legal-doc + *{margin-top:0}
+.hero + .band.tight{padding-top:0}
