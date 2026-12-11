@@ -149,19 +149,9 @@
 
   /* ---------- Cursor, magnetic buttons, row previews ---------- */
   if (fine){
-    var cur = document.createElement('div'); cur.className = 'cursor'; cur.innerHTML = '<span></span>'; document.body.appendChild(cur);
-    var lab = cur.firstChild;
-    var cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
     var peek = $('.peek'), px, py;
-    if (peek){ px = gsap.quickTo(peek, 'left', { duration: 0.6, ease: 'power3' }); py = gsap.quickTo(peek, 'top', { duration: 0.6, ease: 'power3' }); }
-    document.addEventListener('pointermove', function(e){
-      cur.classList.add('on'); cx(e.clientX); cy(e.clientY);
-      if (peek){ px(e.clientX + 40); py(e.clientY); }
-      var t = e.target.closest && e.target.closest('[data-cursor]');
-      if (t){ lab.textContent = t.getAttribute('data-cursor'); cur.classList.add('big'); } else cur.classList.remove('big');
-      cur.classList.toggle('ink-bg', !!(e.target.closest && e.target.closest('.ink, .foot, .loader')) && !t);
-    });
-    document.addEventListener('pointerleave', function(){ cur.classList.remove('on'); });
+    if (peek){ px = gsap.quickTo(peek, 'left', { duration: 0.6, ease: 'power3' }); py = gsap.quickTo(peek, 'top', { duration: 0.6, ease: 'power3' });
+      document.addEventListener('pointermove', function(e){ px(e.clientX + 40); py(e.clientY); }); }
     $$('.btn').forEach(function(b){
       var bx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.5)' }), by = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.5)' });
       b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * 0.25); by((e.clientY - r.top - r.height / 2) * 0.35); });
