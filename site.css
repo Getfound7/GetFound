@@ -751,3 +751,8 @@ body{transition:background-color .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){.hero-topo img{animation:none}}
 .topo-hero .live{background:#fff}
 .topo-hero .live-chips button{background:var(--soft)}.topo-hero .live-chips button:hover,.topo-hero .live-chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* Search box: the button sits the same distance from the top, right and bottom edges */
+.live-in{box-shadow:none;border:2px solid var(--ink);padding:6px 6px 6px 20px;align-items:stretch;gap:10px}
+.live-in svg{align-self:center}
+.live-in input{padding:12px 0}
+.live-in button{display:flex;align-items:center;padding:0 18px;margin:0;border-radius:999px}
