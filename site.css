@@ -666,3 +666,4 @@ body{transition:background-color .7s var(--ease)}
 .foot-logo{margin-bottom:clamp(32px,4vw,56px)}
 .legal-doc + *{margin-top:0}
 .hero + .band.tight{padding-top:0}
+@media (max-width:1060px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero .live{grid-template-columns:minmax(0,1fr)}}
