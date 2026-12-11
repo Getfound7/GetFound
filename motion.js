@@ -32,7 +32,7 @@
   if (!hasG || reduce){
     root.classList.add('reduced');
     var l = $('.loader'); if (l) l.remove();
-    initLive(); initDrag(); initMenu(); initHeader();
+    initLive(); initDrag(); initServe(); initMenu(); initHeader();
     return;
   }
   var gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
@@ -138,6 +138,16 @@
     return function(){ root.classList.remove('hs-on'); };
   });
 
+  /* Photos: a slow zoom as they pass through the screen */
+  $$('.wide-photo img, .side-photo img, .revwall .revbg').forEach(function(img){
+    gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  /* Who we serve: the strip drifts sideways with the scroll */
+  $$('.serve-track').forEach(function(t){
+    gsap.fromTo(t, { x: 0 }, { x: function(){ return -Math.max(0, t.scrollWidth - innerWidth) * 0.5; }, ease: 'none',
+      scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+  });
+
   /* Footer logo rises into place */
   $$('.foot-logo img').forEach(function(img){
     gsap.fromTo(img, { yPercent: 40 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom 85%', scrub: true } });
@@ -178,7 +188,7 @@
     }
   }
 
-  initLive(); initDrag(); initMenu(); initHeader();
+  initLive(); initDrag(); initServe(); initMenu(); initHeader();
   window.addEventListener('load', function(){ ST.refresh(); });
 
   /* ---------- Header: hides going down, returns going up ---------- */
@@ -258,6 +268,14 @@
   }
 
   /* ---------- Draggable review cards ---------- */
+  function initServe(){
+    $$('.serve').forEach(function(el){
+      var down = false, sx = 0, sl = 0;
+      el.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = el.scrollLeft; el.style.cursor = 'grabbing'; });
+      window.addEventListener('pointerup', function(){ down = false; el.style.cursor = ''; });
+      el.addEventListener('pointermove', function(e){ if (down) el.scrollLeft = sl - (e.clientX - sx); });
+    });
+  }
   function initDrag(){
     var wall = $('.revwall'); if (!wall) return;
     var cards = $$('.rcard', wall), z = 10;
