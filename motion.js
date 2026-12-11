@@ -142,12 +142,6 @@
   $$('.maps-photo img, .side-photo img, .revwall .revbg').forEach(function(img){
     gsap.fromTo(img, { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  /* Who we serve: the strip drifts sideways with the scroll */
-  $$('.serve-track').forEach(function(t){
-    gsap.fromTo(t, { x: 0 }, { x: function(){ return -Math.max(0, t.scrollWidth - innerWidth) * 0.5; }, ease: 'none',
-      scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
-  });
-
   /* Footer logo rises into place */
   $$('.foot-logo img').forEach(function(img){
     gsap.fromTo(img, { yPercent: 40 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom 85%', scrub: true } });

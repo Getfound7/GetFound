@@ -704,3 +704,9 @@ body{transition:background-color .7s var(--ease)}
   .phero .side-photo img{aspect-ratio:16/10;max-height:none}
   .side-photo img{aspect-ratio:16/10}
 }
+/* Who we serve: a clean swipe row that starts at the first photo and ends at the last */
+.serve{overscroll-behavior-x:contain;scroll-padding:0 var(--m)}
+@media (pointer:coarse){.serve{scroll-snap-type:x mandatory}}
+.serve-track{transform:none!important;padding:0 var(--m)}
+.serve figure{scroll-snap-align:start}
+.serve-track::after{content:"";flex:0 0 1px}
