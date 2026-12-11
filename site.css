@@ -1288,3 +1288,18 @@ h2{line-height:1}
 .ad-meta b{color:var(--head)}
 .addon2 .tlink{margin-top:14px}
 @media (max-width:900px){.addon2{grid-template-columns:1fr}.ad-head{flex-direction:row;align-items:center}.ad-list{grid-template-columns:1fr}}
+/* Cleanup: no empty gaps where photos are still missing */
+.origin-media:not(:has(img,video,picture,iframe)){display:grid}
+.origin-media .more-proof{margin:0;align-self:start}
+.origin-media .more-proof li{padding:22px 24px;font-size:18px}
+.origin{padding-top:clamp(40px,4vw,72px)}
+.story-grid:not(:has(.story-media img)) .story-copy{grid-column:1/-1;max-width:900px}
+.g{min-height:0!important;gap:24px}
+.qd{min-height:0;justify-content:flex-start}
+.rev-media:not(:has(img)){grid-template-columns:1fr}
+.rev-media:not(:has(img)) .nfc{min-height:440px;justify-content:center;gap:18px;padding:clamp(32px,3.5vw,52px)}
+.rev-media:not(:has(img)) .nfc svg{width:96px;height:96px}
+.rev-media:not(:has(img)) .nfc .nfc-big{font-size:clamp(34px,3.4vw,52px)}
+.foot-logo img{display:block;width:clamp(280px,48vw,720px);height:auto}
+.g .g-num{position:static;align-self:flex-end;margin-bottom:8px;font-size:clamp(88px,8vw,140px)}
+.g+.g .g-num{color:var(--cyan)}
