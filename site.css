@@ -711,3 +711,12 @@ body{transition:background-color .7s var(--ease)}
 .serve figure{scroll-snap-align:start}
 .serve-track::after{content:"";flex:0 0 1px}
 .serve img{-webkit-user-drag:none;user-select:none}
+/* Stat boxes: numbers always fit their box */
+.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats dt{white-space:nowrap}
+@media (max-width:700px){
+  .stats.three{grid-template-columns:1fr}
+  .stats.three div{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .stats.three dd{margin:0}
+  .stats dt{font-size:clamp(52px,15vw,72px)}
+}
