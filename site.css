@@ -667,3 +667,5 @@ body{transition:background-color .7s var(--ease)}
 .legal-doc + *{margin-top:0}
 .hero + .band.tight{padding-top:0}
 @media (max-width:1060px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero .live{grid-template-columns:minmax(0,1fr)}}
+.phero-grid{align-items:center}
+.phero .faces img{max-height:min(64vh,620px);width:100%;object-fit:cover}

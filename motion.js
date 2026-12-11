@@ -67,26 +67,8 @@
     try { sessionStorage.setItem('found_seen', '1'); } catch(e){}
   } else {
     if (loader) loader.remove();
-    if (curtain){
-      curtain.classList.add('on'); gsap.set(curtain, { yPercent: 0 });
-      gsap.to(curtain, { yPercent: -100, duration: 0.85, ease: 'expo.inOut', delay: 0.05, onComplete: function(){ curtain.classList.remove('on'); gsap.set(curtain, { yPercent: 100 }); } });
-    }
-    gsap.delayedCall(0.35, function(){ heroIn.play(); });
+    gsap.delayedCall(0.05, function(){ heroIn.play(); });
   }
-
-  /* Page transitions: the curtain rises, then the next page loads under it */
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !curtain) return;
-    var h = a.getAttribute('href');
-    if (!h || h.charAt(0) === '#' || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    if (/^(https?:|mailto:|tel:)/.test(h) && a.host !== location.host) return;
-    if (!/\.html(#.*)?$/.test(h) && h !== '/' ) return;
-    var u = new URL(a.href, location.href);
-    if (u.pathname === location.pathname && u.hash) return;
-    e.preventDefault(); curtain.classList.add('on');
-    gsap.to(curtain, { yPercent: 0, duration: 0.6, ease: 'expo.inOut', onComplete: function(){ location.href = a.href; } });
-  });
-  window.addEventListener('pageshow', function(e){ if (e.persisted && curtain){ curtain.classList.remove('on'); gsap.set(curtain, { yPercent: 100 }); } });
 
   /* ---------- Reveals as sections enter ---------- */
   $$('[data-split]').forEach(function(el){
