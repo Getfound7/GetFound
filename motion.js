@@ -139,7 +139,7 @@
   });
 
   /* Photos: a slow zoom as they pass through the screen */
-  $$('.maps-photo img, .side-photo img, .revwall .revbg, .hero-bg img').forEach(function(img){
+  $$('.maps-photo img, .side-photo img, .revwall .revbg').forEach(function(img){
     gsap.fromTo(img, { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   /* Footer logo rises into place */

@@ -744,3 +744,10 @@ body{transition:background-color .7s var(--ease)}
 .live{grid-template-columns:minmax(0,1fr) auto}
 .live-in button{padding:13px 15px}
 @media (max-width:1060px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero .live{grid-template-columns:minmax(0,1fr)}}
+/* ===== Home hero: topographic map lines ===== */
+.hero-topo{position:absolute;inset:-4%;z-index:0;pointer-events:none}
+.hero-topo img{width:100%;height:100%;object-fit:cover;animation:topo-drift 40s ease-in-out infinite alternate}
+@keyframes topo-drift{from{transform:translate3d(-1.5%,-1%,0) scale(1.02)}to{transform:translate3d(1.5%,1%,0) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.hero-topo img{animation:none}}
+.topo-hero .live{background:#fff}
+.topo-hero .live-chips button{background:var(--soft)}.topo-hero .live-chips button:hover,.topo-hero .live-chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
