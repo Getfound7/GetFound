@@ -738,3 +738,9 @@ body{transition:background-color .7s var(--ease)}
 .bgshift main>section.photo-hero{background:var(--ink)!important}
 @media (max-width:700px){.photo-hero{min-height:0}.hero-bg::after{background:rgba(17,17,17,.74)}}
 @media (max-width:1600px){.live-in .near{display:none}}
+.live-in .near{display:none}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.photo-hero .phone{width:clamp(220px,16.5vw,270px)}
+.live{grid-template-columns:minmax(0,1fr) auto}
+.live-in button{padding:13px 15px}
+@media (max-width:1060px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero .live{grid-template-columns:minmax(0,1fr)}}
